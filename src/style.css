@@ -1,0 +1,614 @@
+/* ==========================================================================
+   Design System: The Future Assembly
+   ========================================================================== */
+
+:root {
+  /* Colors */
+  --c-white: #fff;
+  --c-black: #151415;
+  --c-stone: #242324;
+  --c-grey: #3f383c;
+  --c-yellow: #f1eade;
+  --c-brown: #7b5136;
+  --c-stroke: #9faf9b;
+  --c-red: #ff5113;
+
+  /* Typography */
+  --font-b-regular: 'Inter', sans-serif;
+  --font-b-medium: 'Inter', sans-serif;
+  --font-t-1: 'Cormorant Garamond', serif; /* Replacement for OTJubilee-Platinum */
+  --font-t-2: 'Cormorant Garamond', serif; /* Replacement for Voyage-Regular (styled as Italic) */
+
+  /* Spacing & Layout */
+  --pad: clamp(2rem, 4vw, 5rem);
+  --header-h: 80px;
+}
+
+/* Base Reset & Core Styles */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  background-color: var(--c-black);
+  color: var(--c-yellow);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  scroll-behavior: auto; /* Disabled for Lenis */
+}
+
+body {
+  font-family: var(--font-b-regular);
+  font-weight: 400;
+  line-height: 1.5;
+  overflow-x: hidden;
+}
+
+/* Typography Classes */
+.-h1 { font-family: var(--font-t-1); font-size: clamp(4rem, 8vw, 10rem); line-height: 0.9; letter-spacing: -0.02em; }
+.-h2 { font-family: var(--font-t-1); font-size: clamp(3rem, 6vw, 7rem); line-height: 0.95; letter-spacing: -0.01em; }
+.-h4 { font-family: var(--font-t-1); font-size: clamp(2rem, 4vw, 4rem); line-height: 1; }
+.-h5 { font-family: var(--font-t-1); font-size: 1.5rem; line-height: 1.1; }
+
+.-lrg { font-family: var(--font-t-1); font-size: clamp(6rem, 12vw, 16rem); line-height: 0.85; letter-spacing: -0.03em; text-transform: uppercase; }
+
+.-mm { font-family: var(--font-b-medium); font-size: 0.875rem; font-weight: 500; letter-spacing: 0.05em; text-transform: uppercase; }
+.-m { font-family: var(--font-b-regular); font-size: 1rem; }
+.-p { font-family: var(--font-b-regular); font-size: 1.125rem; }
+
+/* Utility */
+.-w {
+  width: 100%;
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 0 var(--pad);
+}
+
+.-nl { text-decoration: none; color: inherit; }
+.-up { text-transform: uppercase; }
+
+/* Lenis Smooth Scroll Boilerplate */
+html.lenis {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+.lenis.lenis-scrolling iframe {
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   Header Component
+   ========================================================================== */
+header {
+  position: fixed;
+  top: 0; left: 0; width: 100%;
+  height: var(--header-h);
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  transition: background-color 0.5s ease, color 0.5s ease;
+}
+
+header.-w {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 100%;
+}
+
+.logo {
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
+}
+.logo span { display: block; }
+.logo .sub { opacity: 0.5; margin-top: 4px; font-size: 0.65rem; }
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.button {
+  background: transparent;
+  color: var(--c-yellow);
+  border: 1px solid var(--c-stroke);
+  padding: 0.5rem 1.5rem;
+  border-radius: 2rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  overflow: hidden;
+  position: relative;
+}
+
+.button:hover {
+  background: var(--c-yellow);
+  color: var(--c-black);
+}
+
+.sep {
+  width: 1px;
+  height: 20px;
+  background: var(--c-stroke);
+}
+
+/* ==========================================================================
+   Hero / Welcome Section (.c-welcome)
+   ========================================================================== */
+.c-welcome {
+  position: relative;
+  min-height: 100vh;
+  margin-top: calc(-1 * var(--header-h));
+  padding-top: var(--header-h);
+  overflow: hidden;
+  background-color: var(--c-black);
+}
+
+.c-welcome .-w {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+  height: 100vh; /* Actually using SVH for modern browsers but vh is fallback */
+  padding-bottom: 10vh;
+}
+
+/* Base Typography Placements */
+.hero-texts {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: absolute;
+  top: 0; left: var(--pad); right: var(--pad); bottom: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.hero-texts .title {
+  display: block;
+}
+
+.hero-texts .line-1 {
+  align-self: flex-start;
+  margin-top: 10vh;
+}
+
+.hero-texts .line-2 {
+  align-self: flex-end;
+  font-family: var(--font-t-2); /* Italic or elegant script flavor */
+  font-style: italic;
+  transform: translateX(-5vw);
+}
+
+.hero-texts .line-3 {
+  align-self: flex-start;
+  margin-top: auto;
+  margin-bottom: 5vh;
+}
+
+/* The Mysterious Stone */
+.c-welcome .stone {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: clamp(300px, 40vw, 800px);
+  aspect-ratio: 4/5;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.c-welcome .stone img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 4px; /* subtle softening */
+  filter: brightness(0.6) contrast(1.2); /* Make it shadowy */
+  mix-blend-mode: lighten;
+}
+
+/* Tiny frames for Places & Items */
+.places-figure, .items-figure {
+  position: absolute;
+  width: clamp(100px, 15vw, 250px);
+  aspect-ratio: 3/2;
+  z-index: 3;
+  overflow: hidden;
+  opacity: 0.8;
+}
+
+.places-figure {
+  top: 20%;
+  right: 15%;
+}
+
+.items-figure {
+  bottom: 20%;
+  left: 10%;
+}
+
+.places-figure img, .items-figure img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(0.5);
+}
+
+/* Subtitles */
+.hero-subtitles {
+  position: absolute;
+  left: var(--pad);
+  top: 35%;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 15vh;
+}
+
+/* Call to action */
+.c-welcome .cta {
+  position: absolute;
+  bottom: var(--pad);
+  right: var(--pad);
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.cta-label {
+  color: var(--c-stroke);
+}
+
+/* ==========================================================================
+   Places Section (.c-places)
+   ========================================================================== */
+.c-places {
+  position: relative;
+  min-height: 200vh; /* Extra height for scroll-pinning */
+  background-color: var(--c-stone);
+  padding: var(--pad) 0;
+  overflow: hidden;
+}
+
+.c-places .places-path {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.3;
+}
+
+.c-places .title {
+  display: flex;
+  flex-direction: column;
+  padding: 0 var(--pad);
+  position: relative;
+  z-index: 2;
+  margin-top: 10vh;
+}
+
+.c-places .title .line-1 { align-self: flex-start; }
+.c-places .title .line-2 { align-self: flex-end; margin-right: 10vw; }
+
+.c-places .caption {
+  position: absolute;
+  right: var(--pad);
+  top: 30vh;
+  color: var(--c-stroke);
+}
+
+.places-story {
+  position: relative;
+  height: 100vh;
+  margin-top: 20vh;
+}
+
+.sticky-container {
+  position: sticky;
+  top: 10vh;
+  height: 80vh;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.carousel-stack {
+  position: relative;
+  width: 60%;
+  height: 80%;
+  perspective: 1200px;
+}
+
+.carousel-stack figure {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+}
+
+.carousel-stack figure img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+}
+
+.sequence-nav {
+  width: 30%;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  align-items: flex-end;
+  text-align: right;
+}
+
+.sequence-nav nav {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.sequence-nav nav button {
+  background: none;
+  border: 1px solid var(--c-stroke);
+  color: var(--c-yellow);
+  width: 50px; height: 50px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  transition: all 0.3s ease;
+}
+
+.sequence-nav nav button:hover {
+  background: var(--c-yellow);
+  color: var(--c-black);
+}
+
+/* ==========================================================================
+   Places After Section (.c-places-after)
+   ========================================================================== */
+.c-places-after {
+  position: relative;
+  background-color: var(--c-black);
+  padding: 0;
+  display: block;
+}
+
+.c-places-after .-w {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--pad);
+  align-items: flex-end;
+}
+
+.places-after-content {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  max-width: 500px;
+}
+
+/* ==========================================================================
+   Objects Section (.c-objects)
+   ========================================================================== */
+.c-objects {
+  position: relative;
+  min-height: 150vh;
+  background-color: var(--c-grey);
+  padding: calc(var(--pad) * 2) 0;
+  overflow: hidden;
+}
+
+.objects-title-wrap {
+  position: sticky;
+  top: 30vh;
+  z-index: 5;
+  width: 100%;
+  text-align: center;
+  pointer-events: none;
+}
+
+.objects-title-wrap .title {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.objects-gallery {
+  position: relative;
+  height: 100vh;
+  margin-top: 10vh;
+}
+
+.obj-fig {
+  position: absolute;
+  width: clamp(200px, 25vw, 400px);
+  aspect-ratio: 1/1;
+  border-radius: 50%; /* Often items are circular or masked in this layout */
+  overflow: hidden;
+  filter: drop-shadow(0 15px 30px rgba(0,0,0,0.6));
+}
+
+.obj-fig img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+}
+
+.o-1 { top: 10%; left: 10%; }
+.o-2 { top: 40%; right: 15%; }
+.o-3 { bottom: 10%; left: 30%; }
+
+.objects-text-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  max-width: 600px;
+  margin: 10vh auto 0;
+  text-align: center;
+  align-items: center;
+}
+
+/* ==========================================================================
+   Connection Section (.c-connection & .connection-figure)
+   ========================================================================== */
+.connection-figure {
+  margin-top: 15vh;
+  margin-bottom: 5vh;
+}
+
+.c-connection {
+  min-height: 100vh;
+  padding: var(--pad) 0;
+  background-color: var(--c-black);
+  position: relative;
+}
+
+.c-connection .title {
+  color: var(--c-stroke);
+  mix-blend-mode: difference;
+}
+
+/* ==========================================================================
+   Updates Section (.c-updates)
+   ========================================================================== */
+.c-updates {
+  min-height: 150vh;
+  padding: calc(var(--pad) * 2) 0;
+  background: linear-gradient(to bottom, var(--c-black), var(--c-stone));
+}
+
+.updates-header {
+  margin-bottom: 5vh;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+
+.updates-carousel {
+  width: 100%;
+  height: 60vh;
+  overflow: hidden;
+  position: relative;
+  border-radius: 4px;
+}
+
+.figure-sequence {
+  display: flex;
+  height: 100%;
+  width: 300%; /* Will scroll horizontally with GSAP */
+}
+
+.figure-sequence figure {
+  flex: 1;
+  height: 100%;
+}
+
+.figure-sequence figure img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: contrast(1.1) brightness(0.8);
+}
+
+.updates-info {
+  margin-top: 5vh;
+  max-width: 600px;
+}
+
+.sequence-nav .num {
+  font-family: var(--font-b-medium);
+  font-size: 1.25rem;
+  color: var(--c-stroke);
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+.sequence-nav .num.-active {
+  color: var(--c-yellow);
+}
+
+/* ==========================================================================
+   People Section (.c-people)
+   ========================================================================== */
+.c-people {
+  min-height: 100vh;
+  background-color: var(--c-black);
+  position: relative;
+  overflow: hidden;
+}
+
+/* ==========================================================================
+   Admission Section (.c-admission)
+   ========================================================================== */
+.c-admission {
+  min-height: 120vh;
+  background-color: var(--c-black);
+  position: relative;
+  overflow: hidden;
+  padding-top: 10vh;
+}
+
+.c-admission input::placeholder,
+.c-admission textarea::placeholder {
+  color: var(--c-stone);
+}
+
+.c-admission input:focus,
+.c-admission textarea:focus {
+  border-color: var(--c-stroke) !important;
+}
+
+/* ==========================================================================
+   Footer (.page-footer)
+   ========================================================================== */
+.page-footer {
+  background-color: var(--c-black);
+  padding: 10vh 0 5vh;
+  border-top: 1px solid var(--c-stone);
+}
+
+.page-footer .block {
+  display: grid;
+  grid-template-columns: 1fr 1fr 2fr 1fr 1fr;
+  align-items: start;
+  gap: 2rem;
+  padding-bottom: 5vh;
+  border-bottom: 1px solid var(--c-stone);
+}
+
+.page-footer nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.page-footer nav a:hover {
+  color: var(--c-stroke);
+  font-style: italic;
+  font-family: var(--font-t-2);
+}
+
+.page-footer .after {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding-top: 5vh;
+}
